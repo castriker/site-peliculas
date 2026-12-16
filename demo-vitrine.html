@@ -1,0 +1,21 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Películas UTI | Demonstração da vitrine</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f5f8;color:#0b273e;font:16px/1.5 system-ui}header{background:#0b273e;color:white;padding:18px 5%;letter-spacing:1px}header b{color:#ffa43e}main{width:min(720px,92%);margin:5vh auto}h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:12px 0}small{font-size:14px}label,strong{display:block;font-weight:700}input,button{font:inherit;border-radius:10px;border:1px solid #afc0ce;padding:10px 13px}input{width:100%;margin:6px 0 12px}button{cursor:pointer;color:inherit;background:white;margin:0 6px 8px 0}button[aria-pressed=true]{background:#0c4155;color:white}section{margin:14px 0;padding:20px;background:#102b44;color:white;border-radius:18px}article{margin:12px 0;background:white;color:#0b273e;border-radius:12px;padding:18px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}article div{flex:1 1 200px}article b{font-size:23px;color:#006746}h2{font-size:19px;margin:0 0 8px}summary{background:#ffe449;font-weight:bold;padding:9px 14px;border-radius:9px;cursor:pointer;width:fit-content;margin-top:10px}footer{font-size:14px;color:#41586b}em{color:#984608;font-weight:bold;font-style:normal;font-size:13px;letter-spacing:1px}[hidden]{display:none}
+</style>
+<header><strong>PELÍCULAS <b>UTI</b></strong></header>
+<main><em>DEMONSTRAÇÃO INTERATIVA</em><h1>Vitrine de produtos por modelo</h1>
+<p>Ao buscar um celular no Películas UTI, o visitante pode ver produtos relacionados ao aparelho. Selecione um exemplo ou digite um modelo para testar.</p>
+<label for="modelo">Modelo do celular</label><input type="search" id="modelo" value="A16 5G" autocomplete="off">
+<button>A16 5G</button><button>A16 4G</button><button>S23</button>
+<section aria-live="polite"><strong>Indicações da UTI</strong>
+<p id="vazio" hidden>Nenhuma oferta para esta busca.</p>
+<article><svg width="90" height="128" viewBox="0 0 96 140" aria-hidden="true"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#75dbc9"/><stop offset="1" stop-color="#006388"/></linearGradient></defs><rect x="4" y="7" width="64" height="127" rx="9" fill="#ebba83" stroke="#142539" stroke-width="4"/><rect x="26" y="3" width="66" height="129" rx="9" fill="url(#g)" stroke="#142539" stroke-width="4"/><circle cx="59" cy="10" r="3" fill="#142539"/><text x="59" y="77" font-size="23" font-weight="bold" text-anchor="middle" fill="white">A16</text></svg>
+<div><h2>Tela frontal para Galaxy A16 4G e 5G</h2><b>R$ 120,00</b><br><small>Valor fictício para demonstração.</small>
+<details><summary>Simular ida ao Mercado Livre</summary><p>Na versão integrada, o botão abrirá o anúncio pelo link de afiliada da UTI, que poderá receber comissão pela compra. O preço e a disponibilidade devem ser confirmados no anúncio.</p></details></div></article>
+<small>Simulação local com dados ilustrativos, sem consulta à API.</small></section>
+<footer><strong>Sobre a integração em desenvolvimento</strong> A UTI da Tecnologia pretende consultar preços e disponibilidade de ofertas de terceiros, conforme as permissões concedidas pelo Mercado Livre. A integração será apenas para leitura, sem alterar anúncios, preços ou pedidos. O visitante não precisa vincular uma conta para pesquisar.</footer></main>
+<script>
+const campo=document.querySelector('input'), botoes=document.querySelectorAll('button');
+function atualizar(){const termo=campo.value.toLowerCase().replace(/samsung|galaxy|[\s-]/g,'');const ok=['a16','a164g','a165g','a165','a166'].includes(termo);document.querySelector('article').hidden=!ok;document.querySelector('#vazio').hidden=ok;document.querySelector('details').open=false;for(const b of botoes)b.setAttribute('aria-pressed',String(b.textContent.toLowerCase().replace(/ /g,'')===termo))}
+for(const b of botoes)b.onclick=()=>{campo.value=b.textContent;atualizar()};campo.oninput=atualizar;atualizar()
+</script></html>
