@@ -1051,7 +1051,7 @@ for(const r of relatosAutorizados21){if(r.autorizado!==true||!r.texto||!r.autor)
 <style>
 #recover28{width:min(425px,90vw);padding:26px;background:#122132;color:white;border:1px solid #324859;border-radius:20px;text-align:left;box-sizing:border-box}
 #recover28::backdrop{background:#030911cc}#recover28 p{color:#c8d7e5;line-height:1.5;margin:14px 0}#recover28 button{border-radius:10px;display:block;width:100%;margin-top:10px;padding:13px;background:#273d53;color:white;border:0;font-weight:700;cursor:pointer}#recover28 #same28,#recover28 #plans28,#recover28 #new28{background:#64e3c8;color:#102339}#recover28 a{border-radius:10px;display:block;margin-top:10px;padding:13px;background:#1fa855;color:white;font-weight:700;text-align:center;text-decoration:none}#recover28.two30 #new28{background:#273d53;color:white}
-</style><dialog id="recover28" aria-labelledby="title28"><h2 id="title28"></h2><p id="info28"></p><form method="dialog"><button value="mesmo" id="same28">É o mesmo aparelho</button><button value="novo" id="new28"></button><button value="plans" id="plans28">Ver planos com mais vagas</button><a id="whats28" href="https://wa.me/5537999625138?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20os%20aparelhos%20do%20meu%20plano%20no%20Pel%C3%ADculas%20UTI." target="_blank" rel="noopener">Falar com a UTI</a><button value="cancel">Cancelar</button></form></dialog>
+</style><dialog id="recover28" aria-labelledby="title28"><h2 id="title28"></h2><p id="info28"></p><form method="dialog"><button value="mesmo" id="same28">É o mesmo aparelho</button><button value="novo" id="new28"></button><button value="plans" id="plans28">É um aparelho novo · ver planos</button><button value="revisar" id="review28">Já usava este aparelho</button><a id="whats28" href="https://wa.me/5537999625138?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20os%20aparelhos%20do%20meu%20plano%20no%20Pel%C3%ADculas%20UTI." target="_blank" rel="noopener">Enviar código no WhatsApp</a><button value="cancel">Fechar</button></form></dialog>
 <dialog id="modalCompatibilidade" class="hidden d24" style="--accent:#78e5c6" aria-labelledby="titCompatibilidade" aria-describedby="descCompatibilidade">
  <form onsubmit="event.preventDefault();submit24(this,enviarCompatibilidade)"><div class="head24"><span class="tag24"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 6"/></svg>Películas UTI</span><button type="button" class="x24" onclick="fecharModalCompatibilidade()" aria-label="Fechar">×</button></div>
  <h2 id="titCompatibilidade">Sugerir compatibilidade</h2><p id="descCompatibilidade">Qual película de outro modelo encaixou bem no aparelho do cliente?</p><label for="modeloProcuradoCompat">Aparelho do cliente</label><input id="modeloProcuradoCompat" required autocomplete="off" placeholder="Ex. Samsung Galaxy A16"><label for="modeloCompativel">Modelo indicado na embalagem da película</label><input id="modeloCompativel" required autocomplete="off" placeholder="Ex. Samsung Galaxy A26"><div class="foot24"><button type="button" onclick="fecharModalCompatibilidade()">Cancelar</button><button class="send24">Enviar sugestão</button></div></form></dialog><dialog id="modalSolicitacao" class="hidden d24" style="--accent:#8bc3ff" aria-labelledby="titSolicitacao" aria-describedby="descSolicitacao">
@@ -1663,14 +1663,16 @@ async function browser27(email){
  return value};
  return navigator.locks? navigator.locks.request(key,get):get()
 }
-function ask30(tipo,ocupados,limite){
+function ask30(tipo,ocupados,limite,numero){
  const d=document.getElementById('recover28'),show=(id,on)=>document.getElementById(id).style.display=on?'block':'none';
  const text={
  escolher:['Este aparelho parece ser um dos seus','Se trocou de navegador ou limpou os dados, escolha “É o mesmo aparelho” e continue usando a mesma vaga. Se for outro igual, use uma vaga nova.'],
  confirmar:['Cadastrar este aparelho?','É a primeira vez que você entra por aqui. Este aparelho vai ocupar a vaga '+(ocupados+1)+' de '+limite+' do seu plano.'],
- limite:['Todas as vagas estão em uso','Seu plano permite '+limite+(limite>1?' aparelhos':' aparelho')+', e este ainda não está cadastrado. Entre por um dos aparelhos que já usa ou conheça os planos com mais vagas.']}[tipo];
+ limite:['Acesso bloqueado: limite de aparelhos','Seu plano permite '+limite+(limite>1?' aparelhos, e todas as vagas já estão':' aparelho, e a vaga já está')+' em uso. Este é um aparelho novo ou você já usava antes?'],
+ pedido:['Código '+numero,'Envie este código para a UTI pelo WhatsApp. Depois da liberação, entre de novo por este mesmo navegador. O código vale por 48 horas.']}[tipo];
  document.getElementById('title28').textContent=text[0];document.getElementById('info28').textContent=text[1];
- show('same28',tipo==='escolher');show('new28',tipo!=='limite');show('plans28',tipo==='limite');show('whats28',tipo==='limite');
+ show('same28',tipo==='escolher');show('new28',tipo==='escolher'||tipo==='confirmar');show('plans28',tipo==='limite');show('review28',tipo==='limite');show('whats28',tipo==='pedido');
+ if(numero)document.getElementById('whats28').href='https://wa.me/5537999625138?text='+encodeURIComponent('Olá! Meu acesso ao Películas UTI foi bloqueado por limite de aparelhos, mas eu já usava este. Meu código é '+numero+'.');
  document.getElementById('new28').textContent=tipo==='escolher'?'É outro aparelho · usar nova vaga':'Cadastrar e entrar';
  d.classList.toggle('two30',tipo==='escolher');
  d.returnValue='cancel';
@@ -1688,11 +1690,14 @@ async function checkEmail(){
  }catch{alert('Não foi possível salvar o identificador neste navegador. Permita os dados do site e tente de novo. Nenhuma vaga foi usada.');return}
  const args={p_email:email,p_browser,p_sinal:legacy27(),p_descricao:getReadableDeviceDescription(),p_modo:null};
  let result=await api27('uti_entrar30',args);
+ if(result.estado==='pedido'){await ask30('pedido',0,0,result.numero);return}
  if(['escolher','confirmar','limite'].includes(result.estado)){
  const choice=await ask30(result.estado,result.ocupados,result.limite);
  if(choice==='plans'){mostrarPlanos();return}
- if(choice!=='mesmo'&&choice!=='novo')return;
+ if(!['mesmo','novo','revisar'].includes(choice))return;
  result=await api27('uti_entrar30',{...args,p_modo:choice});
+ if(result.estado==='pedido'){await ask30('pedido',0,0,result.numero);return}
+ if(result.estado==='muitos'){alert('Já existem vários pedidos em análise para este e-mail. Fale com a UTI pelo WhatsApp.');return}
  if(result.estado==='limite'){await ask30('limite',result.ocupados,result.limite);return}
  }
  if(result.estado==='suspenso'){alert('Acesso suspenso. Fale com a equipe da UTI.');return}
@@ -2364,35 +2369,4 @@ async function checkEmailOnLoad() {
 
     // Coloca o e-mail no campo para a função `checkEmail` funcionar
     const emailInput = document.getElementById('email');
-    if (emailInput) emailInput.value = email;
-
-    // Roda a verificação de login
-    await checkEmail();
-}
-function formatarTempo(totalMinutos) {
-    if (isNaN(totalMinutos) || totalMinutos <= 0) {
-        return ""; // Não mostra nada se não houver tempo economizado
-    }
-
-    if (totalMinutos < 60) {
-        const plural = totalMinutos > 1 ? 's' : '';
-        return `${totalMinutos} minuto${plural}`;
-    } else {
-        const horas = Math.floor(totalMinutos / 60);
-        const minutos = totalMinutos % 60;
-        const pluralHoras = horas > 1 ? 's' : '';
-        const pluralMinutos = minutos > 1 ? 's' : '';
-
-        if (minutos === 0) {
-            return `${horas} hora${pluralHoras}`;
-        } else {
-            return `${horas} hora${pluralHoras} e ${minutos} minuto${pluralMinutos}`;
-        }
-    }
-}
-
-  </script>
-</body>
-</html>
-
-
+    if (emailIn
