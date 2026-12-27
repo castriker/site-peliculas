@@ -2369,4 +2369,35 @@ async function checkEmailOnLoad() {
 
     // Coloca o e-mail no campo para a função `checkEmail` funcionar
     const emailInput = document.getElementById('email');
-    if (emailIn
+    if (emailInput) emailInput.value = email;
+
+    // Roda a verificação de login
+    await checkEmail();
+}
+function formatarTempo(totalMinutos) {
+    if (isNaN(totalMinutos) || totalMinutos <= 0) {
+        return ""; // Não mostra nada se não houver tempo economizado
+    }
+
+    if (totalMinutos < 60) {
+        const plural = totalMinutos > 1 ? 's' : '';
+        return `${totalMinutos} minuto${plural}`;
+    } else {
+        const horas = Math.floor(totalMinutos / 60);
+        const minutos = totalMinutos % 60;
+        const pluralHoras = horas > 1 ? 's' : '';
+        const pluralMinutos = minutos > 1 ? 's' : '';
+
+        if (minutos === 0) {
+            return `${horas} hora${pluralHoras}`;
+        } else {
+            return `${horas} hora${pluralHoras} e ${minutos} minuto${pluralMinutos}`;
+        }
+    }
+}
+
+  </script>
+</body>
+</html>
+
+
