@@ -1,0 +1,391 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0fhj5b8vJX9NihJI4VTgCjy6ltGbCdfxkb9+Tlahquo='; style-src 'unsafe-inline'; connect-src https://chjdjfycylqhxtfrbdxm.supabase.co; img-src https://*.mlstatic.com; base-uri 'none'; form-action 'none'">
+<title>Películas UTI • Administração</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#102c42;font:16px/1.45 system-ui,sans-serif}header{background:#0b273b;color:white}header>div,main{width:min(94%,1030px);margin:auto}header>div,.row,nav,.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header>div,.row{justify-content:space-between}header>div{padding:17px 0}header b{letter-spacing:.06em}em{color:#ffab56;font-style:normal}small,p{color:#506779}header small{color:#c6d6e0}main{padding:36px 0}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(25px,4vw,34px);letter-spacing:-1px}h2{font-size:21px}button,input,a{font:inherit;border-radius:10px}button,a{display:inline-block;cursor:pointer;border:0;text-decoration:none;font-weight:650;padding:11px 15px;font-size:14px;background:#e8eff5;color:#133851}button:hover,a:hover{filter:brightness(.95)}button:disabled{opacity:.55;cursor:wait}.primary{background:#ff9a36;color:#221609}.dark,nav button[aria-pressed=true]{background:#103d57;color:white}.danger{color:#a12229;background:#fff1f1}input{background:white;color:inherit;border:1px solid #adbfcf;padding:12px;width:100%;margin-top:5px}label{display:block;font-size:14px;font-weight:600;margin:15px 0}#login,article,dialog{background:white;border:1px solid #dae4ec;border-radius:20px;box-shadow:0 6px 22px #0c325309;padding:22px}#login{width:min(100%,430px);margin:6vh auto;padding:clamp(20px,5vw,36px);border-top:5px solid #ff9a36}#login button{width:100%;font-size:16px;margin:6px 0 15px}#login small{display:block}#login p{font-size:15px}.eyebrow{color:#92601a;font-size:12px;font-weight:750;letter-spacing:.11em}nav{margin:18px 0;gap:6px}nav button{padding:10px 12px}article{margin:12px 0;display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:18px;align-items:center}article b,article small{display:block;overflow-wrap:anywhere}article b{margin:6px 0;font-size:17px}.photo{display:grid;place-items:center;color:#687c8b;background:#fff;border:1px solid #e2e8ef;border-radius:12px;height:110px;font-size:12px}.photo img{height:100px;width:100%;object-fit:contain}.tag{font-size:12px;font-weight:700;border-radius:12px;display:inline-block;padding:3px 10px;background:#fff1d9;color:#835009}.live{background:#daf5e6;color:#036444}.notice{background:#e4eef6;padding:12px 16px;border-radius:12px;font-size:14px;margin:14px 0}dialog{width:min(94%,540px);color:inherit;max-height:92dvh;overflow:auto}dialog::backdrop{background:#081b30a8}.actions{gap:8px}.actions button,.actions a{flex:auto;text-align:center}#remove{margin-top:16px}#msg:empty,#error:empty{display:none}#msg,#error{background:#fff2d6;border-radius:10px;padding:12px;color:#6e4114;margin:8px auto;max-width:680px}#error{color:#88242b;background:#ffe8e8}#logout{padding:7px 16px}#checked{width:18px;height:18px;vertical-align:middle}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1881b2;outline-offset:2px}[hidden]{display:none!important}
+@media(max-width:760px){article{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:14px}article .actions{grid-column:1/-1}.photo{height:78px}.photo img{height:70px}nav button{font-size:13px;padding:9px}main{padding-top:20px}header small{display:none}#login{margin:15px auto}}
+#assist{background:#eef5f9;padding:12px;border-radius:12px;margin:10px 0}#assist p{font-size:14px}textarea{display:block;padding:10px;margin:9px 0;width:100%;font:inherit;border:1px solid #afc2cf;border-radius:8px;resize:vertical}#choices{display:flex;gap:6px;flex-wrap:wrap}#choices button{background:#ffdda7}#thumb{width:90px;height:90px;object-fit:contain}#helptext{margin:8px 0;color:#134363}#tagHint{display:block;margin:8px 0}#sample{text-align:center;padding:16px 0}#sample h2{margin:12px 0;overflow-wrap:anywhere}#sample img{display:block;max-width:100%;width:205px;height:185px;object-fit:contain;margin:10px auto}#sample b{color:#056448;font-size:20px}#sample p{font-size:13px}#include{width:18px;height:18px;vertical-align:middle}#arrows{justify-content:center}#arrows button{font-size:20px}#sample a{display:block;margin-top:15px}</style></head><body><header><div><b>PELÍCULAS <em>UTI</em></b><small>Administração</small><button id="logout" hidden>Sair</button></div></header>
+<main><div id="msg" role="status"></div><form id="login">
+<div class="eyebrow">ACESSO RESTRITO</div><h1>Painel da UTI</h1><p>Entre com a conta administrativa da UTI da Tecnologia.</p>
+<label>E-mail administrativo<input id="mail" autocomplete="username" type="email" required></label>
+<label>Senha<input id="pass" type="password" autocomplete="current-password" required></label>
+<button class="primary" id="enter">Entrar no painel</button><small>A sessão fica apenas nesta página. Ao recarregar, entre novamente.</small></form>
+<section id="dash" hidden><div class="row"><h1>Vitrine do Mercado Livre</h1><button id="previewBtn" class="dark">Prévia privada</button><button id="add" class="primary">＋ Novo produto</button></div>
+<style>
+#sec29 summary{cursor:pointer;font-weight:750}#sec29 article{background:white;border-radius:12px;margin:12px 0;padding:15px;overflow-wrap:anywhere}#sec29 button{margin:4px;padding:9px 12px;font-size:14px}#sec29 small{display:block;margin:6px 0}
+</style><details class="notice" id="sec29"><summary>Segurança dos assinantes</summary><p id="info29" role="status"></p><button id="load29">Atualizar</button><button id="key29" hidden>Configurar planilha</button>
+<input id="secret29" hidden readonly aria-label="Chave de sincronização"><input id="filter29" type="search" placeholder="Buscar pelo e-mail">
+<div id="accounts29"></div></details><details class="notice" id="review28"><summary style="cursor:pointer;font-weight:bold">Liberar cliente bloqueado</summary><p>Procure o código que o cliente mandou no WhatsApp. Para liberar, escolha a vaga do aparelho que ele já usava e toque em Vincular à vaga. Os pedidos expiram em 48 horas.</p><button id="refresh28">Atualizar pedidos</button><div id="pending28" role="status"></div></details>
+<p class="notice">Rascunhos são privados. Publicar libera o produto para consulta pública no banco. </p>
+<input type="search" id="q" placeholder="Buscar produto ou modelo" aria-label="Buscar produto ou modelo">
+<nav><button id="all"></button><button id="draft"></button><button id="live"></button><button id="refresh">Atualizar</button></nav><div id="cards"></div></section></main>
+<dialog id="preview"><div class="row"><h2>Prévia privada</h2><button id="exitPreview">Fechar</button></div><p>Teste a busca sem publicar. A UTI pode receber comissão pelos links de afiliada.</p>
+<input id="lookup" type="search" aria-label="Filtrar por modelo" placeholder="Ex. A16 4G, A16 5G ou iPhone 16e">
+<label><input id="include" type="checkbox" checked> Incluir rascunhos</label>
+<div id="arrows" class="row"><button id="prev" aria-label="Anterior">←</button><span id="number"></span><button id="next" aria-label="Próximo">→</button></div><div id="sample" aria-live="polite"></div></dialog>
+<dialog id="modal"><form id="editor"><div class="row"><h2 id="heading"></h2><button type="button" id="close">Fechar</button></div>
+<label>Link original de afiliada<input type="url" id="link" placeholder="https://meli.la/…" required></label>
+<div id="assist"><b>Preenchimento assistido</b><p>No anúncio, clique no fundo da página e use Ctrl + A e Ctrl + C. Volte aqui e cole abaixo com Ctrl + V. A leitura é local. Revise os campos antes de salvar.</p>
+<a id="openAd" class="dark" target="_blank" rel="noopener noreferrer" hidden>Abrir anúncio ↗</a>
+<textarea id="pasted" rows="2" aria-label="Dados copiados" placeholder="Cole a página inteira aqui"></textarea><button id="analyze" type="button">Ler texto</button>
+<p role="status" id="helptext"></p><div id="choices"></div><img alt="Foto selecionada" id="thumb" hidden></div>
+<label>Nome do produto<input id="title" maxlength="160" required></label>
+<label>Modelos separados por vírgula<input id="models" placeholder="Vazio para uso geral"></label>
+<small id="tagHint"></small><button type="button" id="merge" hidden>Adicionar sugestões</button><label>URL da imagem do Mercado Livre (opcional)<input type="url" id="img" placeholder="https://http2.mlstatic.com/…"></label>
+<label>Preço em reais (opcional)<input id="price" inputmode="decimal" placeholder="Ex. 132,50"></label>
+<label>Condição de pagamento<input id="payment" maxlength="80" placeholder="Ex. no Pix"></label>
+<label><input id="checked" type="checkbox"> Conferi o preço e a condição agora</label>
+<p id="hint"></p><div id="error" role="alert"></div>
+<div class="actions"><button id="save" class="dark">Salvar rascunho</button><button id="publish" class="primary">Publicar</button></div>
+<button id="remove" class="danger" type="button">Excluir produto</button></form></dialog>
+<script>
+'use strict';
+if(window.top!==window.self)throw Error('Abra o painel direto no navegador.');
+const host='https://chjdjfycylqhxtfrbdxm.supabase.co',key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNoamRqZnljeWxxaHh0ZnJiZHhtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDIxNTg0MTYsImV4cCI6MjA1NzczNDQxNn0.GvMeSnBDF0CS9-uampycS-C4qqfMgTzSsjYGqHrOFXU',el=id=>document.getElementById(id),modal=el('modal'),api='/rest/v1/uti_ofertas';
+let token='',items=[],current=null,filter='all',timer,busy=false;
+const say=s=>el('msg').textContent=s;
+const money=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const validLink=s=>/^https:\/\/meli\.la\/[a-zA-Z0-9_-]+$/.test(s);
+const validPhoto=s=>/^https:\/\/[a-z0-9-]+\.mlstatic\.com\/[a-zA-Z0-9_./-]+$/.test(s);
+function reset(){clear29();el('sec29').open=false;el('pending28').replaceChildren();el('review28').open=false;preview.close();el("sample").replaceChildren();clearTimeout(timer);token='';items=[];current=null;modal.close();el('editor').reset();el('login').reset();el('cards').replaceChildren();el('dash').hidden=el('logout').hidden=true;el('login').hidden=false;el('q').value='';filter='all'}
+async function request(path,method='GET',body,auth=token){
+ const headers={apikey:key,Authorization:'Bearer '+(auth||key),'Content-Type':'application/json'};
+ if(path.startsWith(api)&&method!=='GET')headers.Prefer='return=representation';
+ let res;try{res=await fetch(host+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(16000)})}catch{throw Error('Sem resposta do Supabase. Confira a conexão e atualize a lista antes de repetir uma alteração.')}
+ if(auth&&token!==auth)throw Error('Sessão encerrada.');
+ if(!res.ok){
+ if(res.status===429)throw Error('Muitas tentativas. Aguarde um pouco.');
+ if(path.includes('/token'))throw Error('Não foi possível entrar. Confira o e-mail e a senha da conta administrativa.');
+ if(res.status===401||res.status===403){reset();throw Error('Acesso recusado ou sessão expirada. Entre novamente.')}
+ if(res.status===409)throw Error('Este link já está cadastrado.');
+ throw Error('O Supabase retornou o código '+res.status+'. Confira a instalação da vitrine.')}
+ return res.status===204?null:res.json()
+}
+async function leave(message){const old=token;if(old)request('/auth/v1/logout?scope=local','POST',undefined,old).catch(()=>{});reset();say(message)}
+el('logout').onclick=()=>leave('Você saiu do painel.');
+el('login').onsubmit=async e=>{
+ e.preventDefault();say('');el('enter').disabled=true;
+ try{
+ const u=await request('/auth/v1/token?grant_type=password','POST',{email:el('mail').value.trim(),password:el('pass').value},'');
+ token=u.access_token;if(!token||await request('/rest/v1/rpc/uti_vitrine_admin','POST',{})!==true)throw Error('Esta conta não tem permissão para gerenciar a vitrine.');
+ timer=setTimeout(()=>leave('Sessão expirada. Entre novamente.'),Math.max(1,(u.expires_in||3600)-15)*1000);
+ await reload();el('login').hidden=true;el('dash').hidden=el('logout').hidden=false
+ }catch(err){leave(err.message)}finally{el('pass').value='';el('enter').disabled=false}
+};
+async function reload(){items=await request(api+'?select=*&order=criado_em.desc,titulo.asc');draw()}
+function txt(tag,value,cls){const a=document.createElement(tag);a.textContent=value;if(cls)a.className=cls;return a}
+function draw(){
+ const q=norm(el('q').value.trim()),cards=el('cards');cards.replaceChildren();
+ const live=items.filter(x=>x.publicado).length;
+ for(const [k,t,n] of [['all','Todos',items.length],['draft','Rascunhos',items.length-live],['live','Publicados',live]]){
+ el(k).textContent=t+' · '+n;el(k).setAttribute('aria-pressed',String(filter===k));el(k).onclick=()=>{filter=k;draw()}}
+ for(const x of items){
+ if((filter!=='all'&&x.publicado!==(filter==='live'))||!norm([x.titulo,...x.modelos,x.link].join(' ')).includes(q))continue;
+ const card=txt('article',''),pic=txt('div','Sem foto','photo'),info=txt('div',''),actions=txt('div','','actions');
+ if(validPhoto(x.imagem)){const img=new Image();img.alt='';img.referrerPolicy='no-referrer';img.onerror=()=>pic.textContent='Sem foto';pic.replaceChildren(img);img.src=x.imagem}
+ info.append(txt('span',x.publicado?'Publicado':'Rascunho',x.publicado?'tag live':'tag'),txt('b',x.titulo),txt('small',x.preco_centavos?money(x.preco_centavos)+' '+(x.condicao||'')+(x.preco_conferido_em?' · Conferido em '+new Date(x.preco_conferido_em).toLocaleDateString('pt-BR'):' · Revisar preço'):'Preço no anúncio'),txt('small',x.modelos.join(', ')||'Uso geral'));
+ if(validLink(x.link)){const a=txt('a','Ver anúncio ↗');a.href=x.link;a.rel='noopener noreferrer';a.target='_blank';actions.append(a)}
+ const b=txt('button','Editar','dark');b.onclick=()=>edit(x);actions.append(b);card.append(pic,info,actions);cards.append(card)
+ }
+ if(!cards.children.length)cards.append(txt('p','Nenhum produto nesta seleção.'))
+}
+el('q').oninput=draw;el('refresh').onclick=()=>{say('');reload().catch(e=>say(e.message))};
+function edit(x){
+ current=x;el('editor').reset();el('error').textContent='';el('heading').textContent=x?'Editar produto':'Novo produto';
+ el('link').value=x?.link||'';el('title').value=x?.titulo||'';el('models').value=x?.modelos.join(', ')||'';el('payment').value=x?.condicao||'';el('img').value=x?.imagem||'';
+ el('price').value=x?.preco_centavos?(x.preco_centavos/100).toFixed(2).replace('.',','):'';
+ el('save').textContent=x?.publicado?'Voltar a rascunho':'Salvar rascunho';el('publish').textContent=x?.publicado?'Salvar publicado':'Publicar';el('remove').hidden=!x;
+ el('hint').textContent='Confira os dados manualmente. Deixe o preço vazio se preferir exibir apenas o link.';autoModels=!x;suggestModels();clearAssist();if(x){inspectLink();showPic()}modal.showModal();modal.scrollTop=0
+}
+el('add').onclick=()=>edit(null);el('close').onclick=()=>modal.close();modal.oncancel=e=>{if(busy)e.preventDefault()};
+async function write(method,data){
+ if(busy)return;busy=true;const url=api+(current?'?id=eq.'+encodeURIComponent(current.id):'');
+ const lock=b=>document.querySelectorAll('dialog button,#refresh').forEach(x=>x.disabled=b);
+ lock(true);
+ try{const changed=await request(url,method,data);
+ if(!Array.isArray(changed)||changed.length!==1)throw Error('Alteração não confirmada. Atualize a lista.');
+ modal.close();filter='all';el('q').value='';items=items.filter(x=>x.id!==changed[0].id);if(method!=='DELETE')items.unshift(changed[0]);draw();
+ say(method==='DELETE'?'Produto excluído.':data.publicado?'Oferta publicada no banco.':'Rascunho salvo.');
+ }catch(e){if(modal.open)el('error').textContent=e.message;else say(e.message)}finally{busy=false;lock(false)}
+}
+el('remove').onclick=()=>{if(current&&confirm('Excluir definitivamente “'+current.titulo+'” da vitrine?'))write('DELETE')};
+el('editor').onsubmit=e=>{
+ e.preventDefault();const fail=s=>el('error').textContent=s,pub=e.submitter===el('publish'),v=k=>el(k).value.trim();
+ if(!validLink(v('link'))||!v('title'))return fail('Confira o título e o link original https://meli.la/…');
+ if(v('img')&&!validPhoto(v('img')))return fail('Use uma imagem HTTPS de mlstatic.com ou deixe em branco.');
+ const p=v('price');if(p&&!/^(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d{1,2})?$/.test(p))return fail('Use o formato 1.034,00 ou 132,50.');
+ const cents=p?Math.round(Number(p.replaceAll('.','').replace(',','.'))*100):null;
+ if(p&&(!cents||cents>2147483647))return fail('Informe um preço válido.');
+ if(pub&&cents&&!el('checked').checked)return fail('Confira o preço no anúncio e marque a confirmação antes de publicar.');
+ if(pub&&!confirm('Disponibilizar esta oferta para consulta pública no banco?'))return;
+ if(!pub&&current?.publicado&&!confirm('Retirar a oferta da consulta pública e salvar como rascunho?'))return;
+ const data={titulo:v('title'),link:v('link'),imagem:v('img')||null,modelos:[...new Set(v('models').split(',').map(x=>x.trim()).filter(Boolean))],preco_centavos:cents,condicao:cents?v('payment')||null:null,preco_conferido_em:cents&&el('checked').checked?new Date().toISOString():null,publicado:pub};
+ write(current?'PATCH':'POST',data)
+};
+const assist=el('assist'), pasted=el('pasted'), choices=el('choices');
+function clearAssist(){
+ pasted.value='';choices.replaceChildren();el('helptext').textContent='';el('thumb').hidden=true;el('openAd').hidden=true;el('openAd').removeAttribute('href');
+}
+function inspectLink(){
+ const link=el('link').value.trim(),good=validLink(link);
+ el('openAd').hidden=!good;if(good)el('openAd').href=link;else el('openAd').removeAttribute('href');
+ const duplicate=items.find(x=>x.link===link&&x.id!==current?.id);
+ el('helptext').textContent=duplicate?'Já cadastrado em “'+duplicate.titulo+'”. Abra o produto em Editar.':good?'Abra o anúncio e use Ctrl + A e Ctrl + C.':'Cole um link no formato https://meli.la/…';
+}
+el('link').addEventListener('input',()=>{clearAssist();inspectLink();el('checked').checked=false});
+function showPic(){
+ const v=el('img').value.trim(),img=el('thumb');img.hidden=true;
+ if(validPhoto(v)){img.onload=()=>img.hidden=false;img.onerror=()=>img.hidden=true;img.src=v}
+}
+el('img').oninput=showPic;
+for(const k of ['price','payment'])el(k).oninput=()=>el('checked').checked=false;
+const canon=x=>norm(x).replace(/[^a-z0-9]/g,'');
+function tagsFor(title){
+ const text=title.toUpperCase().replace(/[‐‑–—]/g,'-');
+ const tags=new Map(),add=v=>{if(!tags.has(canon(v)))tags.set(canon(v),v)};
+ const families=[[/\bIPHONE\s*(?:1[0-9]E?|[4-9]S?|X[RS]?|SE)(?:\s*(?:PRO\s*MAX|PRO|PLUS|MINI|MAX|AIR))?\b/g,'Apple'],
+ [/\b(?:REDMI\s+(?:NOTE\s*)?|POCO\s+|MOTO\s+(?:G|E)\s*|MOTOROLA\s+EDGE\s*)[A-Z]?\d{1,3}[A-Z]?(?:\s+(?:PRO\s*MAX|PRO|PLUS|LITE|ULTRA|POWER))?\b/g,'']];
+ for(const [pattern,prefix] of families)for(const hit of text.matchAll(pattern)){
+ const name=hit[0].replace(/IPHONE\s*/,'iPhone ').replace(/\s+/g,' '),tail=text.slice(hit.index+hit[0].length);
+ add(name);if(prefix)add(prefix+' '+name);
+ if(name.startsWith('iPhone '))add(name.slice(7));
+ for(const g of tail.match(/^\s*([45]G)(?:[\s/]+([45]G))?\b/)?.slice(1).filter(Boolean)||[])add(name+' '+g)
+ }
+ if(/\b(SAMSUNG|GALAXY|SM-)/.test(text)){
+ for(const hit of text.matchAll(/\b([AMSJF])\s?(\d{2})(S|E| CORE| ULTRA| FE| PLUS)?\b/g)){
+ if(/IPHONE\s*$/.test(text.slice(0,hit.index)))continue;
+ const base=hit[1]+hit[2]+(hit[3]||'');
+ const tail=text.slice(hit.index+hit[0].length);
+ for(const prefix of ['','Samsung ','Galaxy ','Samsung Galaxy ']){
+ add(prefix+base);
+ for(const net of tail.match(/^\s*([45]G)(?:[\s/,+]+([45]G))?\b/)?.slice(1).filter(Boolean)||[])add(prefix+base+' '+net);
+ }
+ }
+ for(const hit of text.matchAll(/\b(?:SM-)?([AMSJF]\d{3}[A-Z]?)\b/g)){
+ const code=hit[1];if(!text.includes('SM-'+code)&&!Array.from(tags.values()).some(x=>x===code.slice(0,3)))continue;
+ add(code);add('SM-'+code)
+ }
+ }
+ return [...tags.values()]
+}
+let autoModels=false;
+function suggestModels(fill=false){
+ const detected=tagsFor(el('title').value), field=el('models');
+ if(fill&&(!current||autoModels)&&autoModels)field.value=detected.join(', ');
+ const have=new Set(field.value.split(',').map(canon));
+ const missing=detected.filter(x=>!have.has(canon(x)));
+ el('tagHint').textContent=missing.length?'Sugestões do título • '+missing.join(', '):detected.length?'Confira as variantes antes de salvar. As sugestões indicam buscas, sem garantir compatibilidade.':'Confira os modelos. Deixe vazio apenas para indicações gerais.';
+ el('merge').hidden=!missing.length;
+ el('merge').onclick=()=>{field.value=[field.value.trim(),...missing].filter(Boolean).join(', ');autoModels=false;suggestModels()}
+}
+el('models').oninput=()=>{autoModels=false;suggestModels()};
+el('title').oninput=()=>suggestModels(true);
+const preview=el('preview');
+let position=0;
+function displayOffers(){
+ const q=canon(el('lookup').value), visible=items.filter(x=>el('include').checked||x.publicado);
+ const hits=visible.filter(x=>!q||x.modelos.some(tag=>canon(tag)===q));
+ const results=q?[...hits,...visible.filter(x=>!x.modelos.length)]:hits;
+ const box=el('sample');box.replaceChildren();
+ el('arrows').hidden=results.length<2;
+ if(!results.length){box.append(txt('p','Nenhuma oferta para esta busca.'));return}
+ position=(position+results.length)%results.length;
+ const product=results[position];
+ el('number').textContent=(position+1)+' de '+results.length;
+ box.append(txt('span',(product.publicado?'Publicado':'Rascunho')+(!product.modelos.length?' · Uso geral':''),'tag'));
+ if(validPhoto(product.imagem)){const img=new Image();img.alt='';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();img.src=product.imagem;box.append(img)}
+ box.append(txt('h2',product.titulo));
+ if(product.preco_centavos)box.append(txt('b',money(product.preco_centavos)+' '+(product.condicao||'')),txt('p',product.preco_conferido_em?'Preço conferido em '+new Date(product.preco_conferido_em).toLocaleDateString('pt-BR'):'Preço pendente de revisão.'));
+ if(validLink(product.link)){let link=txt('a','Ver no Mercado Livre ↗','primary');link.href=product.link;link.rel='sponsored noopener noreferrer';link.target='_blank';box.append(link)}
+}
+function searchOffers(){position=0;displayOffers()}
+el('previewBtn').onclick=()=>{el('lookup').value='';el('include').checked=true;searchOffers();preview.showModal()};
+el('lookup').oninput=el('include').onchange=searchOffers;
+el('prev').onclick=()=>{position--;displayOffers()};
+el('next').onclick=()=>{position++;displayOffers()};
+el('exitPreview').onclick=()=>preview.close();
+
+function suggest(label,action){
+ const button=txt('button',label);button.type='button';button.onclick=()=>{action();suggestModels(true);button.textContent='✓ '+label;button.disabled=true};choices.append(button);
+}
+function readProduct(plain,rich=''){
+ choices.replaceChildren();
+ const link=el('link').value.trim();
+ if(!validLink(link)){el('helptext').textContent='Cole primeiro o link de afiliada no campo acima.';return}
+ if(items.some(x=>x.link===link&&x.id!==current?.id)){inspectLink();return}
+ if(plain.length>30000||rich.length>500000){el('helptext').textContent='Selecione só o título, a foto e o preço de um produto.';return}
+ const template=document.createElement('template');
+ template.innerHTML=rich;
+ const photos=new Map();
+ function photo(v,title=''){
+  if(!v)return;
+  const url=v.split(/[?#]/)[0].replace(/^http:/,'https:').replace(/^\/\//,'https://');
+  if(validPhoto(url)&&/\.(webp|png|jpe?g|avif)$/i.test(url))photos.set(url,title);
+ }
+ for(const i of template.content.querySelectorAll('img'))photo(i.getAttribute('src'),i.getAttribute('alt')||'');
+ for(const url of plain.match(/https?:\/\/[^\s]+/g)||[])photo(url);
+ const lines=plain.replace(/\u00a0/g,' ').split(/[\r\n]+/).map(l=>l.replace(/https?:\/\/\S+/g,'').trim()).filter(Boolean);
+ let name=lines.map(l=>l.split(/R\s*\$/i)[0].replace(/^(?:olha o que eu encontrei!|confira|olha o que encontrei!)\s*/i,'').replace(/\s+no mercado livre[.!]*.*$/i,'').trim()).find(l=>l.length>=8&&/[a-zÀ-ÿ]/i.test(l)&&!/^([0-9]+\s*%|frete|loja oficial|por |oferta |mais vendido|patrocinado|ir para|recomendado|compre agora|em \d+x|ver mais|copiar|preço|desconto)/i.test(l));
+ if(!name&&photos.size===1)name=[...photos.values()][0];
+ const prices=new Map();
+ const text=lines.join(' ').replace(/\s*,\s*(?=\d\d\b)/g,',');
+ for(const m of text.matchAll(/R\s*\$\s*((?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{2})?)(?![.,]?\d)/gi)){
+  if(/\d+\s*x(?:\s+de)?\s*$/i.test(text.slice(0,m.index)))continue;
+  const value=m[1].replaceAll('.',''),val=value.includes(',')?value:value+',00';
+  if(Number(val.replace(',','.'))<=0)continue;
+  const cond=/^\s*(?:\d+%\s*off\s*)?(?:no |via )?pix\b/i.test(text.slice(m.index+m[0].length))?'no Pix':'';
+  prices.set(val,cond);
+ }
+ const filled=[];
+ function set(k,v){el(k).value=v;if(k==='img')showPic();if(k==='price'||k==='payment')el('checked').checked=false}
+ function put(k,v,h){
+  if(!v||v===el(k).value)return;
+  if(!el(k).value){set(k,v);filled.push(h)}else suggest('Usar '+h+' copiado',()=>set(k,v))
+ }
+ if(name&&name.length<=160)put('title',name,'título');suggestModels(true);
+ if(photos.size===1)put('img',[...photos.keys()][0],'foto');
+ else if(photos.size>1)choices.append(txt('small','Há várias imagens. Cole só a foto desejada ou o endereço dela.'));
+ for(const [val,cond] of prices){
+  const apply=()=>{set('price',val);set('payment',cond)};
+  if(prices.size===1&&!el('price').value&&!el('payment').value){apply();filled.push('preço')}
+  else suggest('R$ '+val+' '+cond,apply)
+ }
+ el('helptext').textContent=(filled.length?'Preenchi '+filled.join(', ')+'. ':'')+(choices.children.length?'Escolha as opções abaixo. ':!filled.length?'Confira ou complete os campos. ':'')+'Revise o anúncio antes de salvar.';
+}
+function receive(plain,rich){
+ pasted.value='';choices.replaceChildren();
+ const warn=()=>{el('helptext').textContent='Não identifiquei o destaque com segurança. Confira se a página mostra “Ir para produto”. Você também pode preencher os campos abaixo.'};
+ if(plain.length>1500000||rich.length>12000000)return warn();
+ const clean=s=>s.replace(/[\u200b-\u200f\ufeff]/g,'').replace(/[ \t\xa0]+/g,' ').trim();
+ const text=clean(plain),end=text.search(/ir para (?:o )?produto\b/i);
+ if(end<0){
+  if(/seguir|enviar para|mercado livre brasil|seguidores|minhas compras|pular para|produtos relacionados|compras|favoritos/i.test(text)||text.length>1200||text.split('\n').length>23)return warn();
+  pasted.value=text;return readProduct(text,rich)
+ }
+ let before=text.slice(0,end).split(/\b(?:seguir|seguindo|seguidores)\b/i).pop().trim().slice(-2500);
+ let lines=before.split(/[\r\n]+/).map(clean).filter(Boolean);
+ let p=lines.findIndex(l=>/R\s*\$/.test(l));if(p<0)return warn();
+ let first=lines[p].split(/R\s*\$/)[0].trim();
+ const candidates=[...lines.slice(0,p),first].reverse().filter(s=>s.length>=8&&s.length<=160&&/[a-zà-ú]/i.test(s)&&!/(?:@|https?:|enviar para|mercado livre brasil|cep\b|^rua |^avenida |^loja oficial|^oferta imperdível|^mais vendido|^por |^vendido por|^patrocinado|^achadinhos|^favoritos|^compras|^seguir|^preço|^anterior|^frete|^\d+%)/i.test(s));
+ let name=candidates[0]||'',photo='',domPrice='';
+ const template=document.createElement('template');
+ template.innerHTML=rich;
+ const root=template.content;
+ const flat=s=>norm(s).replace(/[^a-z0-9]/g,'');
+ const head=flat(before.split(/R\s*\$/)[0]);
+ for(const img of root.querySelectorAll('img[alt]')){
+  const alt=clean(img.alt),comp=flat(alt);
+  if(comp.length<10||alt.length>160||!head.includes(comp)||!candidates.some(c=>flat(c).includes(comp)||comp.includes(flat(c))))continue;
+  const src=(img.getAttribute('src')||'').split('?')[0].replace(/^http:/,'https:').replace(/^\/\//,'https://');
+  if(!validPhoto(src)||!(/\.(webp|png|jpe?g|avif)$/i.test(src)))continue;
+  photo=src;name=alt;
+  let box=img.parentElement;
+  while(box&&box.querySelectorAll('img').length===1){
+   for(const m of box.querySelectorAll('.andes-money-amount')){
+    if(m.closest('s,del,strike,[class*="previous"],[class*="original"]')||/off|descuento/i.test(m.textContent))continue;
+    const f=m.querySelector('.andes-money-amount__fraction')?.textContent?.trim(),c=m.querySelector('.andes-money-amount__cents')?.textContent?.trim()||'00';
+    if(f&&/^[0-9.]+$/.test(f)&&/^\d{2}$/.test(c)&&!m.className.includes('previous')){domPrice=f+','+c;break}
+   }
+   if(domPrice)break;box=box.parentElement
+  }
+  break;
+ }
+ if(!name)return warn();
+ let body=lines.slice(p).join(' ').replace(/^.*?R\s*\$/,'R$').replace(/\s*,\s*(?=\d\d\b)/g,',').replace(/R\s*\$\s*([\d.]+)\s+(\d{2})(?=\s*(?:\d+%|R\s*\$|$|frete|chegar))/gi,'R$ $1,$2');
+ const offers=[];
+ for(const m of body.matchAll(/R\s*\$\s*((?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{2})?)(?![.,]?\d)/gi)){
+  const after=body.slice(m.index+m[0].length);
+  if(/^\s*(?:off\b|de desconto|cartão mercado pago)/i.test(after)||/\d+\s*x(?:\s+de)?\s*$/i.test(body.slice(0,m.index)))continue;
+  const discount=/^\s*\d+\s*%\s*off/i.test(after),pix=/^\s*(?:\d+\s*%\s*off\s*)?(?:no |via )?pix\b/i.test(after);
+  offers.push({v:m[1],discount,pix})
+ }
+ const best=offers.find(x=>x.discount||x.pix);
+ let selection=best?[best]:offers;
+ if(domPrice&&(!best||best.v.replace(/\./g,'').split(',')[0]===domPrice.replace(/\./g,'').split(',')[0]))selection=[{v:domPrice,pix:best?.pix}];
+ const result=[name,...selection.map(x=>'R$ '+x.v+(x.pix?' no Pix':'')),photo].filter(Boolean).join('\n');
+ pasted.value=result;readProduct(result,'');
+ if(!photo)el('helptext').textContent+=' Foto não identificada. Você pode colar o endereço da imagem abaixo.';
+}
+pasted.onpaste=e=>{e.preventDefault();receive(e.clipboardData.getData('text/plain'),e.clipboardData.getData('text/html'))};
+el('analyze').onclick=()=>receive(pasted.value,'');
+
+window.addEventListener('pagehide',reset)
+const rpc28=body=>request('/rest/v1/rpc/uti_revisar28','POST',body);
+async function reviews28(){
+ const list=el('pending28');if(!token)return;
+ list.textContent='Consultando…';
+ try{
+ const rows=await rpc28({});list.textContent=rows.length?'':'Nenhum pedido pendente.';
+ for(const r of rows){
+ const box=document.createElement('div'),title=document.createElement('p'),select=document.createElement('select'),yes=document.createElement('button'),no=document.createElement('button');
+ box.style='padding:16px 0;border-bottom:1px solid #b4c7d5;overflow-wrap:anywhere';
+ title.textContent=r.numero+' · '+r.email+' · '+r.pedido+' · '+new Date(r.quando).toLocaleString('pt-BR');
+ select.style='max-width:100%;padding:10px;margin:5px;border-radius:8px';
+ select.add(new Option('Selecione a vaga existente',''));
+ r.vagas.forEach((v,i)=>select.add(new Option((i+1)+' · '+v.descricao,v.ref)));
+ yes.textContent='Vincular à vaga';yes.className='dark';yes.disabled=true;
+ no.textContent='Recusar';no.className='danger';
+ select.onchange=()=>yes.disabled=!select.value;
+ async function decide(v){
+ if(!v||!confirm((v==='recusar'?'Recusar pedido ':'Autorizar mais um navegador na vaga '+select.selectedIndex+' para ')+r.email+' · '+r.numero+'?'))return;
+ select.disabled=yes.disabled=no.disabled=true;
+ try{if(!await rpc28({p_id:r.id,p_vaga:v}))alert('Pedido expirado ou já atendido.')}catch{alert('Não foi possível confirmar. Confira a lista atualizada.')}
+ await reviews28()
+ }
+ yes.onclick=()=>decide(select.value);no.onclick=()=>decide('recusar');
+ box.append(title,select,yes,no);list.append(box)
+ }
+ }catch{if(token)list.textContent='Não foi possível consultar os pedidos. Toque em Atualizar pedidos.'}
+}
+el('refresh28').onclick=reviews28;
+el('review28').ontoggle=()=>{if(el('review28').open)reviews28()};
+
+let accounts29=[],expiry29;
+function clear29(){
+ accounts29=[];el('accounts29').replaceChildren();el('secret29').value='';el('secret29').hidden=true;el('filter29').value='';el('info29').textContent='';
+}
+const panel29=(acao,cliente=null)=>request('/rest/v1/rpc/uti_painel29','POST',{acao,cliente});
+async function load29(){
+ try{
+ const info=await panel29('listar');accounts29=info.contas;
+ el('info29').textContent=info.modelos+' registros na tabela · '+(info.atualizado?'Sincronizada em '+new Date(info.atualizado).toLocaleString('pt-BR'):'Aguardando sincronização')+' · '+accounts29.filter(r=>r.alerta).length+' alertas';
+ render29();
+ }catch{clear29();el('info29').textContent='Falha na atualização. Verifique o acesso administrativo.'}
+}
+function render29(){
+ const root=el('accounts29');root.replaceChildren();
+ const add=(parent,tag,value)=>{const t=document.createElement(tag);t.textContent=value;parent.append(t);return t};
+ const filtered=accounts29.filter(r=>r.email.toLowerCase().includes(el('filter29').value.trim().toLowerCase()));
+ for(const r of filtered){
+ const box=add(root,'article','');
+ add(box,'strong',r.email);
+ const state=add(box,'small',(r.suspenso?'Suspenso':r.alerta?'Revisar':'Sem alerta')+' · '+r.vagas.length+' de '+(r.limite??1)+' vagas');
+ state.style.color=r.suspenso?'#a12727':r.alerta?'#924600':'#066558';
+ if(r.alerta)add(box,'p',r.alerta+' · '+new Date(r.quando).toLocaleString('pt-BR'));
+ r.vagas.forEach((v,i)=>add(box,'small','Vaga '+(i+1)+' · '+v));
+ const hist=add(box,'div','');
+ function button(label,key){
+ const b=add(box,'button',label);if(key==='suspender')b.className='danger';
+ b.onclick=async()=>{
+ b.disabled=true;
+ try{
+ if(key==='historico'){
+ const rows=await panel29(key,r.email);hist.replaceChildren();
+ if(!rows.length)add(hist,'small','Sem registros.');
+ rows.forEach(h=>add(hist,'small',String(h.login_date).slice(0,16).replace('T',' ')+' · '+(h.device_info||'Navegador')+' · '+(h.perfil||'')));
+ }else if(confirm(label+' para '+r.email+'?')){await panel29(key,r.email);await load29()}
+ }catch{alert('Não foi possível confirmar a operação. Atualize o painel.')}finally{b.disabled=false}
+ }
+ }
+ button('Últimos acessos','historico');button('Encerrar sessões','encerrar');if(r.alerta)button('Marcar como revisado','revisado');button(r.suspenso?'Reativar':'Suspender',r.suspenso?'reativar':'suspender')
+ }
+ if(!filtered.length)add(root,'p','Nenhuma conta encontrada.');
+}
+el('filter29').oninput=render29;el('load29').onclick=load29;
+el('sec29').ontoggle=()=>{if(el('sec29').open)load29();else clear29()};
+el('key29').onclick=async()=>{
+ if(!confirm('Gerar uma chave exclusiva de envio para o Apps Script? A chave anterior deixará de funcionar. Guarde apenas nas propriedades do script. O campo some em 90 segundos.'))return;
+ try{const input=el('secret29');input.value=await panel29('chave');input.hidden=false;input.focus();input.select();clearTimeout(expiry29);expiry29=setTimeout(()=>{input.value='';input.hidden=true},90000)}catch{alert('Falha ao gerar chave.')}
+}
+</script></body></html>
