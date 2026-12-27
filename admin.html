@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0fhj5b8vJX9NihJI4VTgCjy6ltGbCdfxkb9+Tlahquo='; style-src 'unsafe-inline'; connect-src https://chjdjfycylqhxtfrbdxm.supabase.co; img-src https://*.mlstatic.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-acv1DH8fciwlMhpjcn+PQCO1n7C4lo4lfUl18w/snVY='; style-src 'unsafe-inline'; connect-src https://chjdjfycylqhxtfrbdxm.supabase.co; img-src https://*.mlstatic.com; base-uri 'none'; form-action 'none'">
 <title>Películas UTI • Administração</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#102c42;font:16px/1.45 system-ui,sans-serif}header{background:#0b273b;color:white}header>div,main{width:min(94%,1030px);margin:auto}header>div,.row,nav,.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header>div,.row{justify-content:space-between}header>div{padding:17px 0}header b{letter-spacing:.06em}em{color:#ffab56;font-style:normal}small,p{color:#506779}header small{color:#c6d6e0}main{padding:36px 0}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(25px,4vw,34px);letter-spacing:-1px}h2{font-size:21px}button,input,a{font:inherit;border-radius:10px}button,a{display:inline-block;cursor:pointer;border:0;text-decoration:none;font-weight:650;padding:11px 15px;font-size:14px;background:#e8eff5;color:#133851}button:hover,a:hover{filter:brightness(.95)}button:disabled{opacity:.55;cursor:wait}.primary{background:#ff9a36;color:#221609}.dark,nav button[aria-pressed=true]{background:#103d57;color:white}.danger{color:#a12229;background:#fff1f1}input{background:white;color:inherit;border:1px solid #adbfcf;padding:12px;width:100%;margin-top:5px}label{display:block;font-size:14px;font-weight:600;margin:15px 0}#login,article,dialog{background:white;border:1px solid #dae4ec;border-radius:20px;box-shadow:0 6px 22px #0c325309;padding:22px}#login{width:min(100%,430px);margin:6vh auto;padding:clamp(20px,5vw,36px);border-top:5px solid #ff9a36}#login button{width:100%;font-size:16px;margin:6px 0 15px}#login small{display:block}#login p{font-size:15px}.eyebrow{color:#92601a;font-size:12px;font-weight:750;letter-spacing:.11em}nav{margin:18px 0;gap:6px}nav button{padding:10px 12px}article{margin:12px 0;display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:18px;align-items:center}article b,article small{display:block;overflow-wrap:anywhere}article b{margin:6px 0;font-size:17px}.photo{display:grid;place-items:center;color:#687c8b;background:#fff;border:1px solid #e2e8ef;border-radius:12px;height:110px;font-size:12px}.photo img{height:100px;width:100%;object-fit:contain}.tag{font-size:12px;font-weight:700;border-radius:12px;display:inline-block;padding:3px 10px;background:#fff1d9;color:#835009}.live{background:#daf5e6;color:#036444}.notice{background:#e4eef6;padding:12px 16px;border-radius:12px;font-size:14px;margin:14px 0}dialog{width:min(94%,540px);color:inherit;max-height:92dvh;overflow:auto}dialog::backdrop{background:#081b30a8}.actions{gap:8px}.actions button,.actions a{flex:auto;text-align:center}#remove{margin-top:16px}#msg:empty,#error:empty{display:none}#msg,#error{background:#fff2d6;border-radius:10px;padding:12px;color:#6e4114;margin:8px auto;max-width:680px}#error{color:#88242b;background:#ffe8e8}#logout{padding:7px 16px}#checked{width:18px;height:18px;vertical-align:middle}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1881b2;outline-offset:2px}[hidden]{display:none!important}
@@ -13,7 +13,7 @@
 <section id="dash" hidden><div class="row"><h1>Vitrine do Mercado Livre</h1><button id="previewBtn" class="dark">Prévia privada</button><button id="add" class="primary">＋ Novo produto</button></div>
 <style>
 #sec29 summary{cursor:pointer;font-weight:750}#sec29 article{background:white;border-radius:12px;margin:12px 0;padding:15px;overflow-wrap:anywhere}#sec29 button{margin:4px;padding:9px 12px;font-size:14px}#sec29 small{display:block;margin:6px 0}
-</style><details class="notice" id="sec29"><summary>Segurança dos assinantes</summary><p id="info29" role="status"></p><button id="load29">Atualizar</button><button id="key29" hidden>Configurar planilha</button>
+</style><details class="notice" id="sec29"><summary>Clientes e aparelhos</summary><p id="info29" role="status"></p><button id="load29">Atualizar</button><button id="key29" hidden>Configurar planilha</button>
 <input id="secret29" hidden readonly aria-label="Chave de sincronização"><input id="filter29" type="search" placeholder="Buscar pelo e-mail">
 <div id="accounts29"></div></details><details class="notice" id="review28"><summary style="cursor:pointer;font-weight:bold">Liberar cliente bloqueado</summary><p>Procure o código que o cliente mandou no WhatsApp. Para liberar, escolha a vaga do aparelho que ele já usava e toque em Vincular à vaga. Os pedidos expiram em 48 horas.</p><button id="refresh28">Atualizar pedidos</button><div id="pending28" role="status"></div></details>
 <p class="notice">Rascunhos são privados. Publicar libera o produto para consulta pública no banco. </p>
@@ -360,7 +360,7 @@ function render29(){
  for(const r of filtered){
  const box=add(root,'article','');
  add(box,'strong',r.email);
- const state=add(box,'small',(r.suspenso?'Suspenso':r.alerta?'Revisar':'Sem alerta')+' · '+r.vagas.length+' de '+(r.limite??1)+' vagas');
+ const state=add(box,'small',(r.suspenso?'Bloqueado por você':r.alerta?'Revisar':'Sem alerta')+' · '+r.vagas.length+' de '+(r.limite??1)+' vagas');
  state.style.color=r.suspenso?'#a12727':r.alerta?'#924600':'#066558';
  if(r.alerta)add(box,'p',r.alerta+' · '+new Date(r.quando).toLocaleString('pt-BR'));
  r.vagas.forEach((v,i)=>add(box,'small','Vaga '+(i+1)+' · '+v));
@@ -371,14 +371,15 @@ function render29(){
  b.disabled=true;
  try{
  if(key==='historico'){
+ if(hist.childElementCount){hist.replaceChildren();b.textContent=label;return}
  const rows=await panel29(key,r.email);hist.replaceChildren();
  if(!rows.length)add(hist,'small','Sem registros.');
- rows.forEach(h=>add(hist,'small',String(h.login_date).slice(0,16).replace('T',' ')+' · '+(h.device_info||'Navegador')+' · '+(h.perfil||'')));
- }else if(confirm(label+' para '+r.email+'?')){await panel29(key,r.email);await load29()}
+ rows.forEach(h=>add(hist,'small',String(h.login_date).slice(0,16).replace('T',' ')+' · '+(h.device_info||'Navegador')+' · '+(h.perfil||'')));b.textContent='Ocultar acessos';
+ }else if(confirm(({encerrar:'Desconectar todos os aparelhos de '+r.email+'?\n\nEle pode entrar de novo em seguida. As vagas e o plano não mudam.',suspender:'Bloquear '+r.email+'?\n\nEle não consegue entrar até você desbloquear. O plano continua contando os dias.',reativar:'Desbloquear '+r.email+'? Ele volta a entrar normalmente.'})[key]||label+' para '+r.email+'?')){await panel29(key,r.email);await load29()}
  }catch{alert('Não foi possível confirmar a operação. Atualize o painel.')}finally{b.disabled=false}
  }
  }
- button('Últimos acessos','historico');button('Encerrar sessões','encerrar');if(r.alerta)button('Marcar como revisado','revisado');button(r.suspenso?'Reativar':'Suspender',r.suspenso?'reativar':'suspender')
+ button('Últimos acessos','historico');button('Desconectar aparelhos','encerrar');if(r.alerta)button('Marcar como revisado','revisado');button(r.suspenso?'Desbloquear cliente':'Bloquear cliente',r.suspenso?'reativar':'suspender')
  }
  if(!filtered.length)add(root,'p','Nenhuma conta encontrada.');
 }
