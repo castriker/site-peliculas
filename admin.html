@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-acv1DH8fciwlMhpjcn+PQCO1n7C4lo4lfUl18w/snVY='; style-src 'unsafe-inline'; connect-src https://chjdjfycylqhxtfrbdxm.supabase.co; img-src https://*.mlstatic.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KVTNsANUfQVn7ysG3KGiA3NUAOnuekxcMxqotf40TFs='; style-src 'unsafe-inline'; connect-src https://chjdjfycylqhxtfrbdxm.supabase.co; img-src https://*.mlstatic.com; base-uri 'none'; form-action 'none'">
 <title>Películas UTI • Administração</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#102c42;font:16px/1.45 system-ui,sans-serif}header{background:#0b273b;color:white}header>div,main{width:min(94%,1030px);margin:auto}header>div,.row,nav,.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header>div,.row{justify-content:space-between}header>div{padding:17px 0}header b{letter-spacing:.06em}em{color:#ffab56;font-style:normal}small,p{color:#506779}header small{color:#c6d6e0}main{padding:36px 0}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(25px,4vw,34px);letter-spacing:-1px}h2{font-size:21px}button,input,a{font:inherit;border-radius:10px}button,a{display:inline-block;cursor:pointer;border:0;text-decoration:none;font-weight:650;padding:11px 15px;font-size:14px;background:#e8eff5;color:#133851}button:hover,a:hover{filter:brightness(.95)}button:disabled{opacity:.55;cursor:wait}.primary{background:#ff9a36;color:#221609}.dark,nav button[aria-pressed=true]{background:#103d57;color:white}.danger{color:#a12229;background:#fff1f1}input{background:white;color:inherit;border:1px solid #adbfcf;padding:12px;width:100%;margin-top:5px}label{display:block;font-size:14px;font-weight:600;margin:15px 0}#login,article,dialog{background:white;border:1px solid #dae4ec;border-radius:20px;box-shadow:0 6px 22px #0c325309;padding:22px}#login{width:min(100%,430px);margin:6vh auto;padding:clamp(20px,5vw,36px);border-top:5px solid #ff9a36}#login button{width:100%;font-size:16px;margin:6px 0 15px}#login small{display:block}#login p{font-size:15px}.eyebrow{color:#92601a;font-size:12px;font-weight:750;letter-spacing:.11em}nav{margin:18px 0;gap:6px}nav button{padding:10px 12px}article{margin:12px 0;display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:18px;align-items:center}article b,article small{display:block;overflow-wrap:anywhere}article b{margin:6px 0;font-size:17px}.photo{display:grid;place-items:center;color:#687c8b;background:#fff;border:1px solid #e2e8ef;border-radius:12px;height:110px;font-size:12px}.photo img{height:100px;width:100%;object-fit:contain}.tag{font-size:12px;font-weight:700;border-radius:12px;display:inline-block;padding:3px 10px;background:#fff1d9;color:#835009}.live{background:#daf5e6;color:#036444}.notice{background:#e4eef6;padding:12px 16px;border-radius:12px;font-size:14px;margin:14px 0}dialog{width:min(94%,540px);color:inherit;max-height:92dvh;overflow:auto}dialog::backdrop{background:#081b30a8}.actions{gap:8px}.actions button,.actions a{flex:auto;text-align:center}#remove{margin-top:16px}#msg:empty,#error:empty{display:none}#msg,#error{background:#fff2d6;border-radius:10px;padding:12px;color:#6e4114;margin:8px auto;max-width:680px}#error{color:#88242b;background:#ffe8e8}#logout{padding:7px 16px}#checked{width:18px;height:18px;vertical-align:middle}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1881b2;outline-offset:2px}[hidden]{display:none!important}
@@ -12,9 +12,17 @@
 <button class="primary" id="enter">Entrar no painel</button><small>A sessão fica apenas nesta página. Ao recarregar, entre novamente.</small></form>
 <section id="dash" hidden><div class="row"><h1>Vitrine do Mercado Livre</h1><button id="previewBtn" class="dark">Prévia privada</button><button id="add" class="primary">＋ Novo produto</button></div>
 <style>
-#sec29 summary{cursor:pointer;font-weight:750}#sec29 article{background:white;border-radius:12px;margin:12px 0;padding:15px;overflow-wrap:anywhere}#sec29 button{margin:4px;padding:9px 12px;font-size:14px}#sec29 small{display:block;margin:6px 0}
+#sec29 summary{cursor:pointer;font-weight:750}
+#sec29 .tabs31,#sec29 .acts31{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#sec29 .tabs31 button,#sec29 .acts31 button{margin:0}#sec29 .tabs31 button{background:white}#sec29 .tabs31 [aria-pressed=true]{background:#103d57;color:white}
+.client31{background:white;border:1px solid #d3e0ea;border-radius:12px;margin:6px 0;overflow:hidden}
+#sec29 .head31{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin:0;padding:11px 14px;background:white;text-align:left;border-radius:0}
+.head31 b,.head31 small{display:block;overflow-wrap:anywhere}#sec29 .head31 small,#sec29 .slot31 small{margin:2px 0 0;font-weight:400}.head31[aria-expanded=true]{border-bottom:1px solid #e2eaf1!important}
+.right31{display:flex;gap:5px;flex:none;flex-wrap:wrap;justify-content:flex-end}.right31 i{font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:12px;white-space:nowrap}
+.free31{background:#daf5e6;color:#036444}.full31{background:#fff1d9;color:#835009}.bad31{background:#ffe1e1;color:#98202a}.warn31{background:#ffe3bf;color:#7a3f00}.old31{background:#e8edf2;color:#4d6172}
+.body31{padding:12px 14px}.slot31{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #edf2f6}.slot31 b{font-size:14px}
+.swap31{font-size:13px;margin:12px 0 0}.alert31{color:#7a3f00;font-weight:650}#sec29 .more31{display:block;margin:10px auto}#sec29 article{background:white;border-radius:12px;margin:12px 0;padding:15px;overflow-wrap:anywhere}#sec29 button{margin:4px;padding:9px 12px;font-size:14px}#sec29 small{display:block;margin:6px 0}
 </style><details class="notice" id="sec29"><summary>Clientes e aparelhos</summary><p id="info29" role="status"></p><button id="load29">Atualizar</button><button id="key29" hidden>Configurar planilha</button>
-<input id="secret29" hidden readonly aria-label="Chave de sincronização"><input id="filter29" type="search" placeholder="Buscar pelo e-mail">
+<input id="secret29" hidden readonly aria-label="Chave de sincronização"><input id="filter29" type="search" placeholder="Buscar por nome ou e-mail">
 <div id="accounts29"></div></details><details class="notice" id="review28"><summary style="cursor:pointer;font-weight:bold">Liberar cliente bloqueado</summary><p>Procure o código que o cliente mandou no WhatsApp. Para liberar, escolha a vaga do aparelho que ele já usava e toque em Vincular à vaga. Os pedidos expiram em 48 horas.</p><button id="refresh28">Atualizar pedidos</button><div id="pending28" role="status"></div></details>
 <p class="notice">Rascunhos são privados. Publicar libera o produto para consulta pública no banco. </p>
 <input type="search" id="q" placeholder="Buscar produto ou modelo" aria-label="Buscar produto ou modelo">
@@ -341,49 +349,65 @@ async function reviews28(){
 el('refresh28').onclick=reviews28;
 el('review28').ontoggle=()=>{if(el('review28').open)reviews28()};
 
-let accounts29=[],expiry29;
+let accounts29=[],expiry29,show31='ativos',max31=20,open31='';
 function clear29(){
- accounts29=[];el('accounts29').replaceChildren();el('secret29').value='';el('secret29').hidden=true;el('filter29').value='';el('info29').textContent='';
+ accounts29=[];open31='';el('accounts29').replaceChildren();el('secret29').value='';el('secret29').hidden=true;el('filter29').value='';el('info29').textContent='';
 }
 const panel29=(acao,cliente=null)=>request('/rest/v1/rpc/uti_painel29','POST',{acao,cliente});
+const panel31=(acao,cliente=null,vaga=null)=>request('/rest/v1/rpc/uti_painel31','POST',{acao,cliente,vaga});
+const day31=d=>d?String(d).slice(0,10).split('-').reverse().join('/'):'sem data';
+function when31(d){
+ if(!d)return 'ainda não entrou';
+ const now=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'}),x=String(d),n=Math.round((Date.parse(now)-Date.parse(x.slice(0,10)))/864e5);
+ return (n<=0?'hoje':n===1?'ontem':n<30?'há '+n+' dias':day31(x))+(n<=1?' às '+x.slice(11,16):'')
+}
 async function load29(){
  try{
- const info=await panel29('listar');accounts29=info.contas;
- el('info29').textContent=info.modelos+' registros na tabela · '+(info.atualizado?'Sincronizada em '+new Date(info.atualizado).toLocaleString('pt-BR'):'Aguardando sincronização')+' · '+accounts29.filter(r=>r.alerta).length+' alertas';
+ const info=await panel31('listar');accounts29=info.contas;
+ el('info29').textContent=info.modelos+' registros na tabela'+(info.atualizado?' · última mudança em '+new Date(info.atualizado).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'');
  render29();
- }catch{clear29();el('info29').textContent='Falha na atualização. Verifique o acesso administrativo.'}
+ }catch(e){clear29();el('info29').textContent='Não foi possível carregar os clientes. '+(e.message||'')}
 }
 function render29(){
- const root=el('accounts29');root.replaceChildren();
- const add=(parent,tag,value)=>{const t=document.createElement(tag);t.textContent=value;parent.append(t);return t};
- const filtered=accounts29.filter(r=>r.email.toLowerCase().includes(el('filter29').value.trim().toLowerCase()));
- for(const r of filtered){
- const box=add(root,'article','');
- add(box,'strong',r.email);
- const state=add(box,'small',(r.suspenso?'Bloqueado por você':r.alerta?'Revisar':'Sem alerta')+' · '+r.vagas.length+' de '+(r.limite??1)+' vagas');
- state.style.color=r.suspenso?'#a12727':r.alerta?'#924600':'#066558';
- if(r.alerta)add(box,'p',r.alerta+' · '+new Date(r.quando).toLocaleString('pt-BR'));
- r.vagas.forEach((v,i)=>add(box,'small','Vaga '+(i+1)+' · '+v));
- const hist=add(box,'div','');
- function button(label,key){
- const b=add(box,'button',label);if(key==='suspender')b.className='danger';
- b.onclick=async()=>{
- b.disabled=true;
- try{
- if(key==='historico'){
- if(hist.childElementCount){hist.replaceChildren();b.textContent=label;return}
- const rows=await panel29(key,r.email);hist.replaceChildren();
- if(!rows.length)add(hist,'small','Sem registros.');
- rows.forEach(h=>add(hist,'small',String(h.login_date).slice(0,16).replace('T',' ')+' · '+(h.device_info||'Navegador')+' · '+(h.perfil||'')));b.textContent='Ocultar acessos';
- }else if(confirm(({encerrar:'Desconectar todos os aparelhos de '+r.email+'?\n\nEle pode entrar de novo em seguida. As vagas e o plano não mudam.',suspender:'Bloquear '+r.email+'?\n\nEle não consegue entrar até você desbloquear. O plano continua contando os dias.',reativar:'Desbloquear '+r.email+'? Ele volta a entrar normalmente.'})[key]||label+' para '+r.email+'?')){await panel29(key,r.email);await load29()}
- }catch{alert('Não foi possível confirmar a operação. Atualize o painel.')}finally{b.disabled=false}
+ const root=el('accounts29'),q=el('filter29').value.trim().toLowerCase();root.replaceChildren();
+ const kinds={ativos:['Ativos',r=>r.ativo],alerta:['Com alerta',r=>r.alerta||r.bloqueado],vencidos:['Vencidos',r=>!r.ativo],todos:['Todos',()=>true]};
+ const tabs=txt('div','','tabs31');
+ for(const k in kinds){const b=txt('button',kinds[k][0]+' · '+accounts29.filter(kinds[k][1]).length);b.setAttribute('aria-pressed',String(show31===k&&!q));b.onclick=()=>{show31=k;max31=20;el('filter29').value='';render29()};tabs.append(b)}
+ root.append(tabs);
+ const rows=accounts29.filter(r=>q?(r.email+' '+(r.nome||'')).toLowerCase().includes(q):kinds[show31][1](r));
+ for(const r of rows.slice(0,max31)){
+ const box=txt('div','','client31'),head=txt('button','','head31'),left=txt('span',''),state=r.bloqueado?['Bloqueado','bad31']:!r.ativo?['Vencido','old31']:r.alerta?['Alerta','warn31']:null;
+ left.append(txt('b',r.nome||r.email),txt('small',(r.nome?r.email+' · ':'')+(r.ativo?'vence ':'venceu ')+day31(r.vence)));
+ const right=txt('span','','right31');if(state)right.append(txt('i',state[0],state[1]));right.append(txt('i',r.usadas+' de '+r.limite,r.usadas>=r.limite?'full31':'free31'));
+ head.append(left,right);head.setAttribute('aria-expanded',String(open31===r.email));
+ head.onclick=()=>{open31=open31===r.email?'':r.email;render29()};
+ box.append(head);root.append(box);
+ if(open31===r.email){const body=txt('div','Carregando…','body31');box.append(body);detail31(r,body)}
  }
- }
- button('Últimos acessos','historico');button('Desconectar aparelhos','encerrar');if(r.alerta)button('Marcar como revisado','revisado');button(r.suspenso?'Desbloquear cliente':'Bloquear cliente',r.suspenso?'reativar':'suspender')
- }
- if(!filtered.length)add(root,'p','Nenhuma conta encontrada.');
+ if(!rows.length)root.append(txt('p','Nenhum cliente encontrado.'));
+ if(rows.length>max31){const m=txt('button','Mostrar mais ('+(rows.length-max31)+')','more31');m.onclick=()=>{max31+=20;render29()};root.append(m)}
 }
-el('filter29').oninput=render29;el('load29').onclick=load29;
+async function detail31(r,body){
+ let d;try{d=await panel31('detalhe',r.email)}catch{body.textContent='Não foi possível abrir. Tente de novo.';return}
+ body.replaceChildren(txt('small',(r.plano||'Plano não informado')+' · '+r.usadas+' de '+r.limite+' vagas usadas'));
+ if(r.alerta)body.append(txt('p','Alerta: '+r.alerta,'alert31'));
+ const act=async(b,ask,run)=>{if(!confirm(ask))return;b.disabled=true;try{await run();await load29()}catch(e){alert(e.message||'Não foi possível confirmar. Atualize o painel.')}finally{b.disabled=false}};
+ if(!d.vagas.length)body.append(txt('p','Nenhum aparelho cadastrado.'));
+ d.vagas.forEach((v,i)=>{
+ const line=txt('div','','slot31'),info=txt('span','');info.append(txt('b',(i+1)+'. '+v.descricao),txt('small','Último acesso: '+when31(v.ultimo)+' · '+v.entradas+(v.entradas===1?' entrada':' entradas')+' em 30 dias'));
+ const b=txt('button','Remover','danger');b.setAttribute('aria-label','Remover aparelho '+(i+1)+', '+v.descricao);
+ b.onclick=()=>act(b,'Remover "'+v.descricao+'" de '+r.email+'?\n\nEsse aparelho é desconectado e a vaga fica livre para outro.'+(d.trocas?'\n\nAtenção: este cliente já teve '+d.trocas+(d.trocas===1?' troca':' trocas')+' nos últimos 12 meses.':''),()=>panel31('remover',r.email,v.ref));
+ line.append(info,b);body.append(line)
+ });
+ body.append(txt('p',d.trocas?'Trocas de aparelho em 12 meses: '+d.trocas+' · última em '+new Date(d.ultima_troca).toLocaleDateString('pt-BR'):'Nenhuma troca de aparelho registrada.','swap31'));
+ const row=txt('div','','acts31'),mk=(t,k,ask,c)=>{const b=txt('button',t,c||'');b.onclick=()=>act(b,ask,()=>panel29(k,r.email));row.append(b)};
+ if(r.alerta)mk('Marcar alerta como visto','revisado','Marcar o alerta de '+r.email+' como visto?');
+ mk('Desconectar aparelhos','encerrar','Desconectar todos os aparelhos de '+r.email+'?\n\nEle pode entrar de novo em seguida. As vagas e o plano não mudam.');
+ if(r.bloqueado)mk('Desbloquear cliente','reativar','Desbloquear '+r.email+'? Ele volta a entrar normalmente.');
+ else mk('Bloquear cliente','suspender','Bloquear '+r.email+'?\n\nEle não consegue entrar até você desbloquear. O plano continua contando os dias.','danger');
+ body.append(row)
+}
+el('filter29').oninput=()=>{max31=20;render29()};el('load29').onclick=load29;
 el('sec29').ontoggle=()=>{if(el('sec29').open)load29();else clear29()};
 el('key29').onclick=async()=>{
  if(!confirm('Gerar uma chave exclusiva de envio para o Apps Script? A chave anterior deixará de funcionar. Guarde apenas nas propriedades do script. O campo some em 90 segundos.'))return;
