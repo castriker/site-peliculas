@@ -2303,6 +2303,7 @@ const utiShopController=(()=>{
   const query=key(field.value),previous=shownQuery===query?list[index]?.link:null;index=0;
   const same=m=>key(m)===query||alias(m)===alias(field.value);
   list=!active?[]:query?all.filter(x=>x.modelos.some(same)):all.filter(x=>!x.modelos.length);
+  if(active&&query&&!list.length&&data.some(r=>same(r.procurado)))list=all.filter(x=>!x.modelos.length);
   if(previous)index=Math.max(0,list.findIndex(x=>x.link===previous));
   root.hidden=!list.length;
   if(root.hidden){root.open=false;shownQuery=''}
