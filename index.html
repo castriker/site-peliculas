@@ -13,8 +13,17 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <!-- Meta Pixel: os dois pixels, uma visita cada -->
+  <!-- Aplicativo de computador (loja da Microsoft) -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0b1120">
   <script>
+window.appUti=matchMedia('(display-mode: standalone)').matches||document.referrer.startsWith('app-info://');
+addEventListener('beforeinstallprompt',e=>e.preventDefault());
+if(window.appUti&&'serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+  </script>
+  <!-- Meta Pixel: os dois pixels, uma visita cada. Desligado dentro do aplicativo -->
+  <script>
+if(!window.appUti){
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -26,6 +35,7 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '697769519885889');
 fbq('init', '1310174130696305');
 fbq('track', 'PageView');
+}
   </script>
 
    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -1085,7 +1095,7 @@ for(const r of relatosAutorizados21){if(r.autorizado!==true||!r.texto||!r.autor)
     <div class="max-w-6xl mx-auto flex justify-center space-x-8">
       <a href="javascript:void(0)" onclick="mostrarLegal('quem-somos')" class="hover:text-yellow-400">Quem Somos</a>
       <a href="javascript:void(0)" onclick="mostrarLegal('termos-uso')" class="hover:text-yellow-400">Termos de Uso</a>
-      <a href="javascript:void(0)" onclick="mostrarLegal('politica-privacidade')" class="hover:text-yellow-400">Política de Privacidade</a>
+      <a href="/privacidade.html" class="hover:text-yellow-400">Política de Privacidade</a>
     </div>
   </footer>
 
@@ -1118,23 +1128,6 @@ for(const r of relatosAutorizados21){if(r.autorizado!==true||!r.texto||!r.autor)
       <p>Os presentes Termos de Uso são regidos e interpretados segundo as leis vigentes no Brasil. Eventuais disputas relacionadas a estes termos serão resolvidas no foro da cidade sede da administração do site, com renúncia expressa a qualquer outro.</p>
       <h3 class="text-xl font-bold mt-4">6. Contato</h3>
       <p>Em caso de dúvidas sobre estes Termos de Uso ou sobre o funcionamento do site, entre em contato pela aba "Contato".</p>
-      <p class="mt-4">Última atualização: 14/04/2025</p>
-    </div>
-    <div id="politica-privacidade" class="legal-section hidden border-t border-gray-700 mt-8 pt-8">
-      <h2 class="text-2xl font-bold text-yellow-400 mb-4">Política de Privacidade</h2>
-      <p>Sua privacidade é nossa prioridade. Nesta Política de Privacidade, explicamos como coletamos, usamos e protegemos suas informações quando você utiliza o site Películas Compatíveis.</p>
-      <h3 class="text-xl font-bold mt-4">1. Coleta de Informações</h3>
-      <p>Coletamos informações pessoais quando você se registra, faz login ou utiliza determinados serviços do site. Essas informações podem incluir seu nome, e‑mail, endereço IP e dados de uso.</p>
-      <h3 class="text-xl font-bold mt-4">2. Uso das Informações</h3>
-      <p>Utilizamos os dados coletados para melhorar a experiência do usuário, fornecer suporte, enviar comunicações relevantes e assegurar o bom funcionamento do site. Não compartilhamos seus dados pessoais com terceiros sem o seu consentimento, exceto quando exigido por lei.</p>
-      <h3 class="text-xl font-bold mt-4">3. Segurança</h3>
-      <p>Adotamos medidas técnicas e administrativas para proteger suas informações contra acessos não autorizados, divulgação, alteração ou destruição. Contudo, nenhum método de transmissão ou armazenamento é 100% seguro.</p>
-      <h3 class="text-xl font-bold mt-4">4. Cookies</h3>
-      <p>Utilizamos cookies para melhorar sua experiência, armazenar preferências e coletar informações analíticas sobre o uso do site. Você pode desativar os cookies, mas isso pode afetar a funcionalidade do site.</p>
-      <h3 class="text-xl font-bold mt-4">5. Alterações nesta Política</h3>
-      <p>Podemos atualizar esta Política de Privacidade periodicamente, e a versão atualizada estará disponível nesta página. O uso contínuo do site implica a aceitação das alterações.</p>
-      <h3 class="text-xl font-bold mt-4">6. Contato</h3>
-      <p>Se tiver dúvidas sobre esta Política de Privacidade, entre em contato pela aba "Contato".</p>
       <p class="mt-4">Última atualização: 14/04/2025</p>
     </div>
     <div class="text-center mt-4">
